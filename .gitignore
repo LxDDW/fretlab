@@ -1,0 +1,26 @@
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python 工具
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 临时调试产物
+_*.png
+_*.html
+_*.wav
+_check.js
+*.log
+
+# 本地项目包（用户导出的个人谱，默认不入库）
+*.fretlab.zip
+
+# 站点部署
+node_modules/
+dist/

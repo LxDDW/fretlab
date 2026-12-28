@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="FretLab 六弦实验室 — 开源、离线、零依赖的电吉他看谱 / 扒谱 / 跟练 / 技巧训练工作台">
+<title>FretLab · 六弦实验室</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand"><span class="logo">🎸</span><b>FretLab</b><span class="tag">六弦实验室 · 开源离线工作台</span></div>
+  <nav id="nav">
+    <button data-go="library">📚 曲库</button>
+    <button data-go="playalong">🎯 曲谱跟练</button>
+    <button data-go="transcribe">🎧 音频扒谱</button>
+    <button data-go="learn">🎓 技巧训练</button>
+  </nav>
+  <div class="head-right">
+    <span class="pill" id="modePill" title="运行状态">本地离线</span>
+    <button id="helpBtn" title="使用说明">❓</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="view" id="view-library"></section>
+  <section class="view" id="view-playalong"></section>
+  <section class="view" id="view-transcribe"></section>
+  <section class="view" id="view-learn"></section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<div id="help" class="modal">
+  <div class="modal-box">
+    <button class="modal-x" id="helpClose">✕</button>
+    <h2>FretLab 怎么用</h2>
+    <p><b>一句话</b>：把谱和伴奏放进「曲库」，到「曲谱跟练」跟着橙色光标弹；听到想学的曲子，丢进「音频扒谱」慢放、测速、辨认音高并打点记谱；「技巧训练」用交互指板和听力练习补基本功。</p>
+    <ol>
+      <li><b>曲库</b>：内置一首原创示例曲可直接打开；也可导入 Guitar Pro 导出的 PDF 谱（需先转成逐行 PNG）、音频，以及 <code>.fretlab.zip</code> 项目包。</li>
+      <li><b>曲谱跟练</b>：谱面从右往左流动，固定橙色竖光标 + 按拍橙框指着的那一格，就是此刻该弹的音；左上角放大特写看得更清。</li>
+      <li><b>音频扒谱</b>：拖入本地音频 → 自动测 BPM 并画节拍网格 → 变速不变调慢放、A–B 循环 → 点「识别当前区间」得到逐拍音高 → 打点标记 → 导出成项目包。</li>
+      <li><b>技巧训练</b>：交互指板看音阶把位，技巧库含要点与练习法，节拍器与听力小测练耳。</li>
+    </ol>
+    <p class="sub">全部数据只存在你自己的浏览器里（localStorage + IndexedDB），不上传任何服务器。快捷键：<kbd>空格</kbd> 播放/暂停、<kbd>←</kbd><kbd>→</kbd> 快进退、<kbd>1</kbd>–<kbd>4</kbd> 切换视图、<kbd>?</kbd> 打开本说明。</p>
+    <p class="sub">更详细的说明见仓库里的 <code>docs/USER_GUIDE.md</code>，未来的优化方向见 <code>docs/ROADMAP.md</code>。</p>
+  </div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/theory.js"></script>
+<script src="js/dsp.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/store.js"></script>
+<script src="js/data.js"></script>
+<script src="demo/project.js"></script>
+<script src="js/fretboard.js"></script>
+<script src="js/view-library.js"></script>
+<script src="js/view-playalong.js"></script>
+<script src="js/view-transcribe.js"></script>
+<script src="js/view-learn.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
